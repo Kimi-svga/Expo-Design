@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>Expo — Designer & Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Doto:wght@400;700&display=swap" rel="stylesheet" />
+
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #000000;
+            --bg-2: #0a0a0a;
+            --text: #ffffff;
+            --text-dim: #888888;
+            --text-mute: #444444;
+            --line: #222222;
+            --accent: #D71921;
+            --font-head: 'Doto', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ═══ HEADER ═══ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        .logo {
+            font-family: var(--font-head);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--accent); }
+        .header-nav {
+            display: none;
+            gap: 32px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header-nav a:hover { color: var(--text); }
+        .header-status {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        @media(min-width: 768px) {
+            .header-nav { display: flex; }
+            .header { padding: 24px 48px; }
+            .logo { font-size: 32px; }
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 24px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+        .hero-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: clamp(48px, 10vw, 160px);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            margin-bottom: 32px;
+            text-transform: uppercase;
+        }
+        .hero-title span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text);
+        }
+        .hero-sub {
+            font-size: clamp(16px, 2.5vw, 22px);
+            color: var(--text-dim);
+            max-width: 500px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+        .hero-meta {
+            margin-top: 48px;
+            display: flex;
+            gap: 32px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media(min-width: 768px) {
+            .hero { padding: 80px 48px; }
+            .hero-content { max-width: 1200px; }
+        }
+
+        /* ═══ WORK ═══ */
+        .work {
+            padding: 80px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media(min-width: 768px) {
+            .project-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+            .project-card.large { grid-column: span 2; }
+            .work { padding: 120px 48px; }
+        }
+
+        @media(min-width: 1024px) {
+            /* Асимметрия: большой проект слева, два маленьких справа */
+            .project-grid {
+                grid-template-columns: 2fr 1fr;
+                grid-template-rows: auto auto;
+            }
+            .project-card.large {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                min-height: 600px;
+            }
+            .project-card:not(.large) {
+                grid-column: 2;
+                min-height: 280px;
+            }
+        }
+
+        .project-card {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            transition: border-color 0.2s;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            border-color: var(--text-mute);
+        }
+        .project-card.large {
+            background: var(--bg);
+        }
+
+        .project-type {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .project-title {
+            font-family: var(--font-body);
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+        .project-desc {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.5;
+            max-width: 400px;
+        }
+        .project-arrow {
+            margin-top: 24px;
+            font-size: 20px;
+            color: var(--text-mute);
+            transition: transform 0.2s, color 0.2s;
+        }
+        .project-card:hover .project-arrow {
+            transform: translateX(8px);
+            color: var(--text);
+        }
+
+        /* ═══ ABOUT ═══ */
+        .about {
+            padding: 80px 24px;
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        @media(min-width: 768px) {
+            .about {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+                padding: 120px 48px;
+            }
+        }
+
+        .about-text {
+            font-size: clamp(18px, 3vw, 28px);
+            font-weight: 300;
+            line-height: 1.4;
+        }
+        .about-text strong {
+            font-weight: 600;
+        }
+
+        .specs-list {
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .spec-row:first-child { border-top: 1px solid var(--line); }
+        .spec-key { color: var(--text-mute); }
+        .spec-val { color: var(--text); text-align: right; }
+
+        /* ═══ FOOTER ═══ */
+        .footer {
+            padding: 80px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+        @media(min-width: 768px) {
+            .footer { padding: 120px 48px; }
+        }
+        .footer-cta {
+            font-family: var(--font-head);
+            font-size: clamp(32px, 8vw, 100px);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: 0.02em;
+        }
+        .footer-cta a {
+            color: var(--accent);
+            transition: opacity 0.2s;
+        }
+        .footer-cta a:hover { opacity: 0.7; }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-links a:hover { color: var(--text); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">EXP<span>O</span></div>
+        <nav class="header-nav">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-status">Available</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Berlin, DE — 17 y.o.</div>
+            <h1 class="hero-title">
+                Design.<br>
+                <span>Build.</span><br>
+                Ship.
+            </h1>
+            <p class="hero-sub">
+                Freelance designer & developer. I make interfaces that are quiet, honest, and built with code.
+            </p>
+            <div class="hero-meta">
+                <span>UI / UX</span>
+                <span>Frontend</span>
+                <span>Interaction</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+        <div class="section-label">Selected Work</div>
+        <div class="project-grid">
+
+            <!-- IndyCarts (Large) -->
+            <a href="#" class="project-card large">
+                <div>
+                    <div class="project-type">
+                        <span>Product / Game</span>
+                        <span>2026</span>
+                    </div>
+                    <h2 class="project-title">IndyCarts</h2>
+                    <p class="project-desc">
+                        Trading card game with a player-driven economy, PvP battles, and clan systems. Built from scratch — from the UI to the API.
+                    </p>
+                </div>
+                <div class="project-arrow"><iconify-icon icon="lucide:arrow-right"></iconify-icon></div>
+            </a>
+
+            <!-- Porsche Concept -->
+            <a href="#" class="project-card">
+                <div>
+                    <div class="project-type">
+                        <span>Concept / Editorial</span>
+                        <span>2026</span>
+                    </div>
+                    <h2 class="project-title">Porsche 911</h2>
+                    <p class="project-desc">
+                        A quiet, typography-driven concept page for the 911 Carrera.
+                    </p>
+                </div>
+                <div class="project-arrow"><iconify-icon icon="lucide:arrow-right"></iconify-icon></div>
+            </a>
+
+            <!-- Nothing Concept -->
+            <a href="#" class="project-card">
+                <div>
+                    <div class="project-type">
+                        <span>Concept / UI</span>
+                        <span>2026</span>
+                    </div>
+                    <h2 class="project-title">Nothing OS</h2>
+                    <p class="project-desc">
+                        An exploration of a dot-matrix interface. Black and white, with one red dot.
+                    </p>
+                </div>
+                <div class="project-arrow"><iconify-icon icon="lucide:arrow-right"></iconify-icon></div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-text">
+            I don't sell ideas. I <strong>explain</strong> them. I care about hierarchy, honesty, and the space between things.
+        </div>
+        <div class="specs-list">
+            <div class="spec-row">
+                <span class="spec-key">Role</span>
+                <span class="spec-val">Designer / Developer</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-key">Stack</span>
+                <span class="spec-val">React, TypeScript, CSS</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-key">Tools</span>
+                <span class="spec-val">Figma, Vite, VS Code</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-key">Mode</span>
+                <span class="spec-val">Solo & Team</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-key">Location</span>
+                <span class="spec-val">Berlin, Germany</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-key">Status</span>
+                <span class="spec-val" style="color: var(--accent);">Open for projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-cta">
+            Let's make <a href="mailto:hello@expo.dev">something</a>.
+        </div>
+        <div class="footer-links">
+            <a href="https://t.me/expo">Telegram</a>
+            <a href="https://github.com/expo">GitHub</a>
+            <a href="mailto:hello@expo.dev">Email</a>
+        </div>
+        <div class="footer-bottom">
+            <span>Expo © 2026</span>
+            <span>Built with code, not prompts</span>
+        </div>
+    </footer>
+
+</body>
+</html>
